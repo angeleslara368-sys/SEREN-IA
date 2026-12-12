@@ -36,3 +36,21 @@
  .hero-art{min-height:300px;height:300px}
  .music-button{right:14px;bottom:14px;padding:12px 16px}
 }
+
+/* Reproductor debajo de la barra superior, sin tapar la navegación */
+.music-button{
+ position:fixed;
+ top:88px;
+ right:20px;
+ bottom:auto;
+ z-index:25;
+ padding:11px 17px;
+ background:#344f43;
+ color:#fff;
+ border:1px solid #a9c4a8;
+ border-radius:999px;
+ box-shadow:0 7px 20px rgba(36,67,49,.22);
+}
+@media(max-width:760px){
+ .music-button{top:78px;right:12px;bottom:auto;padding:10px 14px}
+}
