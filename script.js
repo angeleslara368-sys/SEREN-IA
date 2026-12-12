@@ -11,44 +11,72 @@ function stop(done){clearInterval(interval);clearTimeout(phaseTimer);interval=nu
 start.addEventListener("click",()=>{if(interval){stop(false);return;}remaining=60;step=0;showTime();start.textContent="Detener pausa ■";orb.classList.add("active");nextPhase();interval=setInterval(()=>{remaining--;showTime();if(remaining<=0)stop(true);},1000);});
 showTime();
 
-/* Banda sonora ambiental original generada en el navegador. */
+/* Música ambiental original: se inicia únicamente al pulsar el control,
+   porque los navegadores bloquean el audio automático. */
 const musicButton=document.querySelector("#musicButton");
-let musicContext=null,musicMaster=null,musicVoices=[],musicLoop=null,musicEnabled=false;
-function makeTone(freq,when,duration,volume,type="sine"){
- const osc=musicContext.createOscillator(),gain=musicContext.createGain(),filter=musicContext.createBiquadFilter();
- osc.type=type;osc.frequency.setValueAtTime(freq,when);filter.type="lowpass";filter.frequency.value=1200;
- gain.gain.setValueAtTime(.0001,when);gain.gain.exponentialRampToValueAtTime(volume,when+.8);gain.gain.setValueAtTime(volume,when+Math.max(.9,duration-.8));gain.gain.exponentialRampToValueAtTime(.0001,when+duration);
- osc.connect(filter);filter.connect(gain);gain.connect(musicMaster);osc.start(when);osc.stop(when+duration+.1);musicVoices.push(osc);
+let audioCtx=null,musicMaster=null,musicNodes=[],musicTimer=null,musicOn=false,barIndex=0;
+const progressions=[
+ [261.63,329.63,392.00,523.25],
+ [220.00,261.63,329.63,440.00],
+ [174.61,220.00,261.63,392.00],
+ [196.00,246.94,293.66,392.00]
+];
+function playPad(frequency,when,duration,level){
+ const osc=audioCtx.createOscillator();
+ const voiceGain=audioCtx.createGain();
+ const low=audioCtx.createBiquadFilter();
+ osc.type="sine";
+ osc.frequency.setValueAtTime(frequency,when);
+ low.type="lowpass";low.frequency.value=900;
+ voiceGain.gain.setValueAtTime(0.0001,when);
+ voiceGain.gain.linearRampToValueAtTime(level,when+1.8);
+ voiceGain.gain.setValueAtTime(level,when+duration-1.8);
+ voiceGain.gain.linearRampToValueAtTime(0.0001,when+duration);
+ osc.connect(low);low.connect(voiceGain);voiceGain.connect(musicMaster);
+ osc.start(when);osc.stop(when+duration+.08);
+ musicNodes.push(osc);
 }
-function scheduleMusic(){
- if(!musicEnabled||!musicContext)return;
- const now=musicContext.currentTime;
- const chords=[[261.63,329.63,392],[220,261.63,329.63],[174.61,220,261.63],[196,246.94,293.66]];
- let bar=0;
- musicLoop=setInterval(()=>{
-  if(!musicEnabled)return;
-  const t=musicContext.currentTime+.05,chord=chords[bar%chords.length];
-  chord.forEach((f,i)=>makeTone(f,t,4.2,.045-(i*.006),"sine"));
-  makeTone([523.25,493.88,440,392][bar%4],t+1.15,2.1,.025,"sine");
-  bar++;
- },4000);
- const chord=chords[0];chord.forEach((f,i)=>makeTone(f,now+.05,4.2,.045-(i*.006),"sine"));
- makeTone(523.25,now+1.2,2.1,.025,"sine");
+function playBar(){
+ if(!musicOn||!audioCtx||!musicMaster)return;
+ const chord=progressions[barIndex%progressions.length];
+ const when=audioCtx.currentTime+.08;
+ chord.forEach((note,index)=>playPad(note,when,7.6,index===0?.075:.052));
+ playPad(chord[2]*2,when+1.9,4.6,.018);
+ barIndex++;
 }
 async function startMusic(){
  try{
-  const Audio=window.AudioContext||window.webkitAudioContext;
-  if(!Audio){musicButton.textContent="♫ Audio no compatible";return;}
-  musicContext=musicContext||new Audio();
-  await musicContext.resume();
-  musicMaster=musicContext.createGain();musicMaster.gain.setValueAtTime(.0001,musicContext.currentTime);musicMaster.gain.exponentialRampToValueAtTime(.8,musicContext.currentTime+1.4);musicMaster.connect(musicContext.destination);
-  musicEnabled=true;scheduleMusic();
-  musicButton.textContent="♫ Pausar música";musicButton.setAttribute("aria-pressed","true");
- }catch(error){musicButton.textContent="♫ No se pudo activar · reintentar";musicButton.setAttribute("aria-pressed","false");}
+  const AudioEngine=window.AudioContext||window.webkitAudioContext;
+  if(!AudioEngine){musicButton.textContent="Audio no compatible";return;}
+  if(!audioCtx)audioCtx=new AudioEngine();
+  if(audioCtx.state==="suspended")await audioCtx.resume();
+  if(musicOn)return;
+  musicMaster=audioCtx.createGain();
+  musicMaster.gain.setValueAtTime(.0001,audioCtx.currentTime);
+  musicMaster.gain.linearRampToValueAtTime(.72,audioCtx.currentTime+1.2);
+  musicMaster.connect(audioCtx.destination);
+  musicOn=true;barIndex=0;playBar();
+  musicTimer=setInterval(playBar,7600);
+  musicButton.textContent="♫ Pausar música";
+  musicButton.setAttribute("aria-pressed","true");
+ }catch(error){
+  musicButton.textContent="♫ Reintentar música";
+  musicButton.setAttribute("aria-pressed","false");
+ }
 }
 function pauseMusic(){
- musicEnabled=false;clearInterval(musicLoop);musicLoop=null;
- if(musicMaster&&musicContext){const now=musicContext.currentTime;musicMaster.gain.cancelScheduledValues(now);musicMaster.gain.setTargetAtTime(.0001,now,.12);setTimeout(()=>{musicVoices.forEach(v=>{try{v.stop()}catch(e){}});musicVoices=[];musicMaster?.disconnect();musicMaster=null;},600);}
- musicButton.textContent="♫ Activar música";musicButton.setAttribute("aria-pressed","false");
+ musicOn=false;
+ if(musicTimer){clearInterval(musicTimer);musicTimer=null;}
+ if(musicMaster&&audioCtx){
+  const now=audioCtx.currentTime;
+  musicMaster.gain.cancelScheduledValues(now);
+  musicMaster.gain.setTargetAtTime(.0001,now,.18);
+  const oldMaster=musicMaster;
+  setTimeout(()=>{musicNodes.forEach(node=>{try{node.stop()}catch(error){}});musicNodes=[];oldMaster.disconnect();},900);
+  musicMaster=null;
+ }
+ musicButton.textContent="♫ Escuchar música";
+ musicButton.setAttribute("aria-pressed","false");
 }
-musicButton.addEventListener("click",()=>{if(musicEnabled)pauseMusic();else startMusic();});
+musicButton.textContent="♫ Escuchar música";
+musicButton.addEventListener("click",()=>{if(musicOn)pauseMusic();else startMusic();});
