@@ -7,3 +7,32 @@
 .music-button{position:fixed;right:18px;top:88px;bottom:auto;z-index:20;background:#344f43;color:#fff;border:1px solid #8da88e;border-radius:999px;padding:12px 18px;font:600 .84rem "DM Sans",sans-serif;box-shadow:0 8px 24px #344f4333}
 .music-button[aria-pressed="true"]{background:#6e8d76}
 @media(max-width:760px){.school-logo{width:34px;height:34px}.brand-name{font-size:.86rem}.music-button{right:12px;bottom:12px;padding:10px 14px}}
+
+/* Portada refinada: identidad serena y navegación compacta */
+.header{min-height:76px;box-shadow:0 5px 22px rgba(43,64,54,.045)}
+.header .logo{gap:10px;flex-shrink:0}
+.school-logo{display:block;width:36px;height:36px;min-width:36px;object-fit:cover;object-position:center;border-radius:50%;border:2px solid #fff;box-shadow:0 2px 9px rgba(43,64,54,.18);background:#fff}
+.brand-name{font-size:.96rem;letter-spacing:.13em}
+.header nav{gap:clamp(14px,2.5vw,32px)}
+.header nav a{font-weight:600;transition:color .2s}
+.music-button{position:fixed;right:20px;top:auto;bottom:20px;z-index:30;display:inline-flex;align-items:center;gap:8px;background:#344f43;color:#fff;border:1px solid #a9c4a8;border-radius:999px;padding:13px 19px;font:600 .86rem "DM Sans",sans-serif;box-shadow:0 8px 25px rgba(36,67,49,.24);cursor:pointer;transition:transform .2s,background .2s}
+.music-button:hover{transform:translateY(-2px);background:#496b55}
+.music-button[aria-pressed="true"]{background:#6e8d76}
+.hero{min-height:570px;padding-top:64px;padding-bottom:72px}
+.hero-copy{position:relative;z-index:1}
+.hero .eyebrow{display:inline-flex;align-items:center;gap:9px;padding:8px 13px;border:1px solid #dfe8dc;border-radius:999px;background:#f3f6ef}
+.hero h1{font-size:clamp(3.6rem,6.2vw,5.5rem);line-height:1.04;letter-spacing:-.045em}
+.hero .lead{line-height:1.8;max-width:475px}
+.hero .button{margin-top:10px;padding:15px 25px}
+.hero-art{min-height:410px;border:1px solid rgba(255,255,255,.65);box-shadow:0 25px 65px rgba(52,79,67,.09)}
+.hero-art:before{content:"";position:absolute;inset:18px;border:1px solid rgba(255,255,255,.5);border-radius:inherit;pointer-events:none}
+.art-caption{font-weight:700}
+@media(max-width:760px){
+ .header{padding:0 5%;min-height:68px}
+ .school-logo{width:34px;height:34px;min-width:34px}
+ .brand-name{font-size:.85rem}
+ .hero{min-height:0;padding-top:45px;padding-bottom:55px;gap:25px}
+ .hero h1{font-size:clamp(3.2rem,13vw,4.5rem)}
+ .hero-art{min-height:300px;height:300px}
+ .music-button{right:14px;bottom:14px;padding:12px 16px}
+}
