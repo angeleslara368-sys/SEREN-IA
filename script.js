@@ -10,41 +10,45 @@ function nextPhase(){phase.textContent=phases[step].name;instruction.textContent
 function stop(done){clearInterval(interval);clearTimeout(phaseTimer);interval=null;phaseTimer=null;orb.classList.remove("active");remaining=60;showTime();phase.textContent=done?"¡Bien!":"Listo";instruction.textContent=done?"Terminaste tu pausa. Continúa a tu propio ritmo.":"Cuando estés preparado/a, inicia tu pausa.";start.textContent=done?"Repetir pausa ↻":"Volver a comenzar →";}
 start.addEventListener("click",()=>{if(interval){stop(false);return;}remaining=60;step=0;showTime();start.textContent="Detener pausa ■";orb.classList.add("active");nextPhase();interval=setInterval(()=>{remaining--;showTime();if(remaining<=0)stop(true);},1000);});
 showTime();
-/* Música ambiental suave: se inicia solo al pulsar el botón. */
+
+/* Banda sonora ambiental original generada en el navegador. */
 const musicButton=document.querySelector("#musicButton");
-let audioContext=null, musicOn=false, musicOscillators=[], musicGains=[], musicTimer=null, noteIndex=0;
-const melody=[261.63,329.63,392.00,329.63,293.66,349.23,440.00,349.23];
-function startAmbientMusic(){
- const AudioCtx=window.AudioContext||window.webkitAudioContext;
- if(!AudioCtx){musicButton.textContent="Audio no disponible";return;}
- audioContext=audioContext||new AudioCtx();
- audioContext.resume().then(()=>{
-  const master=audioContext.createGain(); master.gain.setValueAtTime(0,audioContext.currentTime); master.gain.linearRampToValueAtTime(0.42,audioContext.currentTime+2); master.connect(audioContext.destination);
-  musicGains.push(master);
-  [174.61,220.00,261.63].forEach((frequency,index)=>{
-   const osc=audioContext.createOscillator(), gain=audioContext.createGain();
-   osc.type="sine"; osc.frequency.value=frequency;
-   gain.gain.value=[0.12,0.075,0.055][index];
-   osc.connect(gain); gain.connect(master); osc.start();
-   musicOscillators.push(osc); musicGains.push(gain);
-  });
-  function playNote(){
-   if(!musicOn)return;
-   const osc=audioContext.createOscillator(), gain=audioContext.createGain();
-   const now=audioContext.currentTime;
-   osc.type="sine"; osc.frequency.value=melody[noteIndex%melody.length];
-   gain.gain.setValueAtTime(0,now); gain.gain.linearRampToValueAtTime(0.09,now+0.25); gain.gain.exponentialRampToValueAtTime(0.001,now+3.2);
-   osc.connect(gain); gain.connect(master); osc.start(now); osc.stop(now+3.3);
-   musicOscillators.push(osc); musicGains.push(gain); noteIndex++;
-  }
-  musicOn=true; playNote(); musicTimer=setInterval(playNote,3500);
-  musicButton.textContent="♫ Pausar música"; musicButton.setAttribute("aria-pressed","true");
- });
+let musicContext=null,musicMaster=null,musicVoices=[],musicLoop=null,musicEnabled=false;
+function makeTone(freq,when,duration,volume,type="sine"){
+ const osc=musicContext.createOscillator(),gain=musicContext.createGain(),filter=musicContext.createBiquadFilter();
+ osc.type=type;osc.frequency.setValueAtTime(freq,when);filter.type="lowpass";filter.frequency.value=1200;
+ gain.gain.setValueAtTime(.0001,when);gain.gain.exponentialRampToValueAtTime(volume,when+.8);gain.gain.setValueAtTime(volume,when+Math.max(.9,duration-.8));gain.gain.exponentialRampToValueAtTime(.0001,when+duration);
+ osc.connect(filter);filter.connect(gain);gain.connect(musicMaster);osc.start(when);osc.stop(when+duration+.1);musicVoices.push(osc);
 }
-function stopAmbientMusic(){
- musicOn=false; clearInterval(musicTimer); musicTimer=null;
- if(audioContext){musicGains.forEach(g=>{try{g.disconnect();}catch(e){}});musicOscillators.forEach(o=>{try{o.stop();}catch(e){}});}
- musicGains=[];musicOscillators=[];
+function scheduleMusic(){
+ if(!musicEnabled||!musicContext)return;
+ const now=musicContext.currentTime;
+ const chords=[[261.63,329.63,392],[220,261.63,329.63],[174.61,220,261.63],[196,246.94,293.66]];
+ let bar=0;
+ musicLoop=setInterval(()=>{
+  if(!musicEnabled)return;
+  const t=musicContext.currentTime+.05,chord=chords[bar%chords.length];
+  chord.forEach((f,i)=>makeTone(f,t,4.2,.045-(i*.006),"sine"));
+  makeTone([523.25,493.88,440,392][bar%4],t+1.15,2.1,.025,"sine");
+  bar++;
+ },4000);
+ const chord=chords[0];chord.forEach((f,i)=>makeTone(f,now+.05,4.2,.045-(i*.006),"sine"));
+ makeTone(523.25,now+1.2,2.1,.025,"sine");
+}
+async function startMusic(){
+ try{
+  const Audio=window.AudioContext||window.webkitAudioContext;
+  if(!Audio){musicButton.textContent="♫ Audio no compatible";return;}
+  musicContext=musicContext||new Audio();
+  await musicContext.resume();
+  musicMaster=musicContext.createGain();musicMaster.gain.setValueAtTime(.0001,musicContext.currentTime);musicMaster.gain.exponentialRampToValueAtTime(.8,musicContext.currentTime+1.4);musicMaster.connect(musicContext.destination);
+  musicEnabled=true;scheduleMusic();
+  musicButton.textContent="♫ Pausar música";musicButton.setAttribute("aria-pressed","true");
+ }catch(error){musicButton.textContent="♫ No se pudo activar · reintentar";musicButton.setAttribute("aria-pressed","false");}
+}
+function pauseMusic(){
+ musicEnabled=false;clearInterval(musicLoop);musicLoop=null;
+ if(musicMaster&&musicContext){const now=musicContext.currentTime;musicMaster.gain.cancelScheduledValues(now);musicMaster.gain.setTargetAtTime(.0001,now,.12);setTimeout(()=>{musicVoices.forEach(v=>{try{v.stop()}catch(e){}});musicVoices=[];musicMaster?.disconnect();musicMaster=null;},600);}
  musicButton.textContent="♫ Activar música";musicButton.setAttribute("aria-pressed","false");
 }
-musicButton.addEventListener("click",()=>{if(musicOn)stopAmbientMusic();else startAmbientMusic();});
+musicButton.addEventListener("click",()=>{if(musicEnabled)pauseMusic();else startMusic();});
