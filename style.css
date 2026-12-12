@@ -4,6 +4,6 @@
 .header .logo{display:flex;align-items:center;gap:9px}
 .school-logo{width:38px;height:38px;object-fit:cover;border-radius:50%;border:2px solid #fff;background:#fff;box-shadow:0 2px 10px rgba(43,64,54,.16);margin:0}
 .brand-name{font-size:.98rem;letter-spacing:.1em}
-.music-button{position:fixed;right:18px;bottom:18px;top:auto;z-index:20;background:#344f43;color:#fff;border:1px solid #8da88e;border-radius:999px;padding:12px 18px;font:600 .84rem "DM Sans",sans-serif;box-shadow:0 8px 24px #344f4333}
+.music-button{position:fixed;right:18px;top:88px;bottom:auto;z-index:20;background:#344f43;color:#fff;border:1px solid #8da88e;border-radius:999px;padding:12px 18px;font:600 .84rem "DM Sans",sans-serif;box-shadow:0 8px 24px #344f4333}
 .music-button[aria-pressed="true"]{background:#6e8d76}
 @media(max-width:760px){.school-logo{width:34px;height:34px}.brand-name{font-size:.86rem}.music-button{right:12px;bottom:12px;padding:10px 14px}}
