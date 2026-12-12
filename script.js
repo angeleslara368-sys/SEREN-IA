@@ -40,8 +40,8 @@ function playBar(){
  if(!musicOn||!audioCtx||!musicMaster)return;
  const chord=progressions[barIndex%progressions.length];
  const when=audioCtx.currentTime+.08;
- chord.forEach((note,index)=>playPad(note,when,7.6,index===0?.075:.052));
- playPad(chord[2]*2,when+1.9,4.6,.018);
+ chord.forEach((note,index)=>playPad(note,when,7.6,index===0?0.19:0.13));
+ playPad(chord[2]*2,when+1.9,4.6,.065);
  barIndex++;
 }
 async function startMusic(){
@@ -53,7 +53,7 @@ async function startMusic(){
   if(musicOn)return;
   musicMaster=audioCtx.createGain();
   musicMaster.gain.setValueAtTime(.0001,audioCtx.currentTime);
-  musicMaster.gain.linearRampToValueAtTime(.72,audioCtx.currentTime+1.2);
+  musicMaster.gain.linearRampToValueAtTime(0.95,audioCtx.currentTime+0.8);
   musicMaster.connect(audioCtx.destination);
   musicOn=true;barIndex=0;playBar();
   musicTimer=setInterval(playBar,7600);
