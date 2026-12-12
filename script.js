@@ -11,56 +11,71 @@ function stop(done){clearInterval(interval);clearTimeout(phaseTimer);interval=nu
 start.addEventListener("click",()=>{if(interval){stop(false);return;}remaining=60;step=0;showTime();start.textContent="Detener pausa ■";orb.classList.add("active");nextPhase();interval=setInterval(()=>{remaining--;showTime();if(remaining<=0)stop(true);},1000);});
 showTime();
 
-/* Música ambiental original: se inicia únicamente al pulsar el control,
-   porque los navegadores bloquean el audio automático. */
+/* Sonido ambiental original de cascada.
+   Se activa al pulsar el botón porque el navegador bloquea el audio automático. */
 const musicButton=document.querySelector("#musicButton");
-let audioCtx=null,musicMaster=null,musicNodes=[],musicTimer=null,musicOn=false,barIndex=0;
-const progressions=[
- [261.63,329.63,392.00,523.25],
- [220.00,261.63,329.63,440.00],
- [174.61,220.00,261.63,392.00],
- [196.00,246.94,293.66,392.00]
-];
-function playPad(frequency,when,duration,level){
- const osc=audioCtx.createOscillator();
- const voiceGain=audioCtx.createGain();
- const low=audioCtx.createBiquadFilter();
- osc.type="sine";
- osc.frequency.setValueAtTime(frequency,when);
- low.type="lowpass";low.frequency.value=900;
- voiceGain.gain.setValueAtTime(0.0001,when);
- voiceGain.gain.linearRampToValueAtTime(level,when+1.8);
- voiceGain.gain.setValueAtTime(level,when+duration-1.8);
- voiceGain.gain.linearRampToValueAtTime(0.0001,when+duration);
- osc.connect(low);low.connect(voiceGain);voiceGain.connect(musicMaster);
- osc.start(when);osc.stop(when+duration+.08);
- musicNodes.push(osc);
+let audioCtx=null,musicMaster=null,musicSources=[],musicTimer=null,musicOn=false;
+function makeWaterNoise(){
+ const length=audioCtx.sampleRate*5;
+ const buffer=audioCtx.createBuffer(1,length,audioCtx.sampleRate);
+ const data=buffer.getChannelData(0);
+ let brown=0;
+ for(let i=0;i<length;i++){
+  const white=Math.random()*2-1;
+  brown=(brown+0.025*white)/1.025;
+  data[i]=brown*3.5;
+ }
+ return buffer;
 }
-function playBar(){
- if(!musicOn||!audioCtx||!musicMaster)return;
- const chord=progressions[barIndex%progressions.length];
- const when=audioCtx.currentTime+.08;
- chord.forEach((note,index)=>playPad(note,when,7.6,index===0?0.19:0.13));
- playPad(chord[2]*2,when+1.9,4.6,.065);
- barIndex++;
+function startWaterLayer({frequency,type,gain,modulation=0}){
+ const source=audioCtx.createBufferSource();
+ source.buffer=makeWaterNoise();
+ source.loop=true;
+ const filter=audioCtx.createBiquadFilter();
+ filter.type=type;
+ filter.frequency.value=frequency;
+ filter.Q.value=0.65;
+ const layerGain=audioCtx.createGain();
+ layerGain.gain.value=gain;
+ source.connect(filter);
+ filter.connect(layerGain);
+ layerGain.connect(musicMaster);
+ source.start();
+ musicSources.push(source);
+ if(modulation){
+  const lfo=audioCtx.createOscillator();
+  const lfoGain=audioCtx.createGain();
+  lfo.frequency.value=modulation;
+  lfoGain.gain.value=gain*0.22;
+  lfo.connect(lfoGain);
+  lfoGain.connect(layerGain.gain);
+  lfo.start();
+  musicSources.push(lfo);
+ }
 }
-async function startMusic(){
+function startMusic(){
  try{
   const AudioEngine=window.AudioContext||window.webkitAudioContext;
   if(!AudioEngine){musicButton.textContent="Audio no compatible";return;}
   if(!audioCtx)audioCtx=new AudioEngine();
-  if(audioCtx.state==="suspended")await audioCtx.resume();
-  if(musicOn)return;
-  musicMaster=audioCtx.createGain();
-  musicMaster.gain.setValueAtTime(.0001,audioCtx.currentTime);
-  musicMaster.gain.linearRampToValueAtTime(0.95,audioCtx.currentTime+0.8);
-  musicMaster.connect(audioCtx.destination);
-  musicOn=true;barIndex=0;playBar();
-  musicTimer=setInterval(playBar,7600);
-  musicButton.textContent="♫ Pausar música";
-  musicButton.setAttribute("aria-pressed","true");
+  audioCtx.resume().then(()=>{
+   if(musicOn)return;
+   musicMaster=audioCtx.createGain();
+   musicMaster.gain.setValueAtTime(0.0001,audioCtx.currentTime);
+   musicMaster.gain.linearRampToValueAtTime(0.72,audioCtx.currentTime+1.4);
+   musicMaster.connect(audioCtx.destination);
+   musicOn=true;
+   /* Capa grave: el caudal continuo de la cascada. */
+   startWaterLayer({frequency:1050,type:"lowpass",gain:0.78,modulation:0.09});
+   /* Capa brillante: el agua que salpica y cae sobre la superficie. */
+   startWaterLayer({frequency:2600,type:"bandpass",gain:0.20,modulation:0.16});
+   /* Brillo suave de gotas lejanas. */
+   startWaterLayer({frequency:5200,type:"highpass",gain:0.055,modulation:0.07});
+   musicButton.textContent="♫ Pausar cascada";
+   musicButton.setAttribute("aria-pressed","true");
+  });
  }catch(error){
-  musicButton.textContent="♫ Reintentar música";
+  musicButton.textContent="♫ Reintentar sonido";
   musicButton.setAttribute("aria-pressed","false");
  }
 }
@@ -70,13 +85,18 @@ function pauseMusic(){
  if(musicMaster&&audioCtx){
   const now=audioCtx.currentTime;
   musicMaster.gain.cancelScheduledValues(now);
-  musicMaster.gain.setTargetAtTime(.0001,now,.18);
+  musicMaster.gain.setTargetAtTime(0.0001,now,0.22);
   const oldMaster=musicMaster;
-  setTimeout(()=>{musicNodes.forEach(node=>{try{node.stop()}catch(error){}});musicNodes=[];oldMaster.disconnect();},900);
+  const oldSources=musicSources.slice();
+  setTimeout(()=>{
+   oldSources.forEach(source=>{try{source.stop()}catch(error){}});
+   oldMaster.disconnect();
+  },1100);
   musicMaster=null;
+  musicSources=[];
  }
- musicButton.textContent="♫ Escuchar música";
+ musicButton.textContent="♫ Escuchar cascada";
  musicButton.setAttribute("aria-pressed","false");
 }
-musicButton.textContent="♫ Escuchar música";
+musicButton.textContent="♫ Escuchar cascada";
 musicButton.addEventListener("click",()=>{if(musicOn)pauseMusic();else startMusic();});
