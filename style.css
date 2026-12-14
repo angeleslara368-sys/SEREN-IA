@@ -83,3 +83,16 @@
  .video-relax{grid-template-columns:1fr;padding:23px;margin-top:40px;gap:20px}
 }
 @media(max-width:430px){.pin-grid{columns:1}}
+
+/* Escudo temporal: se sustituirá por el archivo oficial que comparta la institución */
+.logo-placeholder{width:36px;height:36px;min-width:36px;display:grid;place-items:center;border-radius:50%;background:#e4eee2;color:#4d7055;border:2px solid #fff;box-shadow:0 2px 9px rgba(43,64,54,.18);font:700 .72rem "DM Sans",sans-serif;letter-spacing:.02em}
+@media(max-width:760px){.logo-placeholder{width:34px;height:34px;min-width:34px}}
+.steps-panel{margin-top:72px;padding:58px 0 10px;border-top:1px solid #dfe8dc}
+.exercise-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.exercise-card{background:#fffdf8;border:1px solid #e4e9e1;border-radius:20px;padding:25px 27px;box-shadow:0 8px 25px rgba(43,64,54,.045)}
+.exercise-icon{font-size:1.8rem}
+.exercise-card .eyebrow{margin:12px 0 4px;font-size:.62rem}
+.exercise-card h3{font:600 1.35rem "Playfair Display",serif;margin:5px 0 12px}
+.exercise-card ol{padding-left:20px;color:#6d7e73;font-size:.9rem}
+.exercise-card li{padding:4px 0 4px 3px}
+@media(max-width:650px){.exercise-grid{grid-template-columns:1fr}.steps-panel{padding-top:40px}}
