@@ -212,3 +212,28 @@ a,button{touch-action:manipulation}
 @media(prefers-reduced-motion:reduce){
  .pin-card,.button,.music-button{transition:none}
 }
+
+
+/* Créditos del equipo y últimos ajustes para pantallas pequeñas */
+.site-footer{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
+.site-footer>p{margin:0}
+.credits{width:min(760px,100%);display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:7px 12px;padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:#fffdf8;color:#68796d;font-size:.82rem}
+.credits strong{width:100%;color:#405b48;font-size:.88rem}
+.credits-label{font-weight:700;color:#526b57}
+.site-footer small{line-height:1.65}
+@media(max-width:760px){
+ html{scroll-padding-top:76px}
+ .header{position:sticky;top:0}
+ .header nav a{font-size:1rem}
+ .music-button{bottom:max(12px,env(safe-area-inset-bottom));right:12px;min-height:44px}
+ .button,.menu-button{min-height:44px}
+ .video-frame{width:100%}
+ .credits{padding:14px 12px;font-size:.78rem;line-height:1.6}
+ .site-footer{padding-bottom:calc(82px + env(safe-area-inset-bottom))}
+}
+@media(max-width:380px){
+ .brand-name{font-size:.72rem;letter-spacing:.06em}
+ .header .logo{gap:6px}
+ .music-button{font-size:.72rem;padding:10px 12px}
+ .pin-grid{columns:1}
+}
