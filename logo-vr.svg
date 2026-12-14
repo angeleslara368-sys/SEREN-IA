@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 446 448">
+<rect width="446" height="448" fill="#fff"/>
+<defs><path id="topArc" d="M 48,205 A 175,175 0 0,1 398,205"/><path id="bottomArc" d="M 398,228 A 175,175 0 0,1 48,228"/></defs>
+<g fill="#11116e" font-family="Georgia,serif" font-weight="bold" font-size="34" letter-spacing="1.2"><text><textPath href="#topArc" startOffset="50%" text-anchor="middle">Unidad Educativa Fiscal</textPath></text><text><textPath href="#bottomArc" startOffset="50%" text-anchor="middle">Vicente Rocafuerte</textPath></text></g>
+<text x="223" y="260" text-anchor="middle" fill="#17177c" font-family="Arial,sans-serif" font-size="158" font-weight="900" letter-spacing="-12">VR</text>
+<g fill="none" stroke="#178447" stroke-width="5" stroke-linecap="round"><path d="M106 132 Q60 206 125 300 Q150 328 176 344"/><path d="M310 132 Q355 205 320 293 Q302 324 280 344"/></g>
+<g fill="#168747"><ellipse cx="91" cy="166" rx="10" ry="22" transform="rotate(-36 91 166)"/><ellipse cx="112" cy="191" rx="9" ry="20" transform="rotate(35 112 191)"/><ellipse cx="92" cy="220" rx="10" ry="21" transform="rotate(-35 92 220)"/><ellipse cx="121" cy="246" rx="9" ry="20" transform="rotate(38 121 246)"/><ellipse cx="111" cy="274" rx="9" ry="18" transform="rotate(-28 111 274)"/><ellipse cx="146" cy="301" rx="9" ry="18" transform="rotate(45 146 301)"/><ellipse cx="335" cy="166" rx="5" ry="25" transform="rotate(-25 335 166)"/><ellipse cx="350" cy="193" rx="5" ry="22" transform="rotate(-25 350 193)"/><ellipse cx="339" cy="222" rx="5" ry="23" transform="rotate(24 339 222)"/><ellipse cx="326" cy="250" rx="5" ry="22" transform="rotate(25 326 250)"/><ellipse cx="310" cy="278" rx="5" ry="21" transform="rotate(28 310 278)"/><ellipse cx="294" cy="306" rx="5" ry="18" transform="rotate(30 294 306)"/></g>
+<g fill="#c62828"><circle cx="92" cy="198" r="4"/><circle cx="111" cy="236" r="4"/><circle cx="131" cy="270" r="4"/><circle cx="325" cy="181" r="4"/><circle cx="336" cy="219" r="4"/></g>
+<path d="M198 348 C177 330 174 359 199 368 C207 360 214 360 223 368 C233 359 240 359 248 368 C273 354 265 329 244 348 C235 337 229 338 223 348 C216 337 207 337 198 348Z" fill="#c71926"/>
+<path d="M220 351 L205 383 L220 375 L226 384 L234 352" fill="#a80e1b"/>
+</svg>
