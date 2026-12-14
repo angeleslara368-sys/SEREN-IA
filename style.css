@@ -96,3 +96,23 @@
 .exercise-card ol{padding-left:20px;color:#6d7e73;font-size:.9rem}
 .exercise-card li{padding:4px 0 4px 3px}
 @media(max-width:650px){.exercise-grid{grid-template-columns:1fr}.steps-panel{padding-top:40px}}
+
+/* Actividades físicas guiadas para la pausa activa escolar */
+.physical-block{margin:68px 0 10px;padding:48px 0 0;border-top:1px solid #dfe8dc}
+.physical-heading{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:28px}
+.physical-heading h2{font-size:clamp(2.2rem,4vw,3.1rem);margin:8px 0}
+.physical-heading p:not(.eyebrow){max-width:650px;color:#6d7e73}
+.physical-time{flex-shrink:0;padding:13px 18px;text-align:center;border-radius:16px;background:#e9f0e8;color:#718875;font-size:.66rem;letter-spacing:.12em}
+.physical-time strong{font-size:1.2rem;color:#45644c}
+.physical-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.physical-card{overflow:hidden;background:#fffdf8;border:1px solid #e4e9e1;border-radius:18px;box-shadow:0 8px 25px rgba(43,64,54,.045)}
+.physical-visual{height:155px;background:#e9f0e8;overflow:hidden}
+.physical-visual img{width:100%;height:100%;object-fit:cover;display:block}
+.physical-copy{padding:18px 20px 21px}
+.physical-copy>span{font-size:.63rem;font-weight:700;letter-spacing:.13em;color:#829b82}
+.physical-copy h3{font:600 1.2rem "Playfair Display",serif;margin:7px 0}
+.physical-copy ol{padding-left:19px;margin:8px 0 0;color:#6d7e73;font-size:.82rem}
+.physical-copy li{padding:3px 0 3px 2px}
+.movement-note{margin:24px 0 0;padding:16px 18px;background:#f0f4ed;border-radius:14px;color:#667b6a;font-size:.82rem}
+@media(max-width:850px){.physical-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.physical-grid{grid-template-columns:1fr}.physical-heading{align-items:flex-start}.physical-time{font-size:.58rem;padding:10px}.physical-visual{height:190px}.physical-copy{padding:17px}}
