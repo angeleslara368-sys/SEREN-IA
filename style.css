@@ -116,3 +116,99 @@
 .movement-note{margin:24px 0 0;padding:16px 18px;background:#f0f4ed;border-radius:14px;color:#667b6a;font-size:.82rem}
 @media(max-width:850px){.physical-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.physical-grid{grid-template-columns:1fr}.physical-heading{align-items:flex-start}.physical-time{font-size:.58rem;padding:10px}.physical-visual{height:190px}.physical-copy{padding:17px}}
+
+
+/* Adaptación móvil y tablet: navegación, lectura y controles táctiles */
+html{width:100%;overflow-x:hidden}
+body{width:100%;max-width:100%;overflow-x:hidden}
+img,iframe{max-width:100%}
+button,a{-webkit-tap-highlight-color:transparent}
+a,button{touch-action:manipulation}
+@media(max-width:900px){
+ .header{height:70px;min-height:70px;padding:0 5%;gap:12px}
+ .header nav{display:none;position:absolute;top:100%;left:0;right:0;padding:18px 5% 22px;background:#faf9f3;flex-direction:column;gap:0;border-bottom:1px solid var(--line);box-shadow:0 14px 24px rgba(43,64,54,.09);max-height:calc(100dvh - 70px);overflow-y:auto}
+ .header nav.open{display:flex}
+ .header nav a{display:flex;align-items:center;min-height:48px;padding:9px 4px;border-bottom:1px solid #e8ede6;font-size:1rem}
+ .menu-button{display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;border-radius:12px;background:#eaf0e8;font-size:1.55rem;cursor:pointer}
+ .header .logo{gap:8px}
+ .music-button{top:auto;right:14px;bottom:14px;padding:12px 15px;min-height:44px;font-size:.8rem}
+ .hero{grid-template-columns:1fr;min-height:0;padding-top:42px;padding-bottom:48px;gap:24px}
+ .hero-copy{min-width:0}
+ .hero h1{font-size:clamp(3rem,10vw,4.4rem)}
+ .hero-art{width:min(100%,520px);margin:0 auto;height:310px;min-height:310px}
+ .tag-a{left:8px}.tag-b{right:8px}
+ .section{padding-top:70px;padding-bottom:70px}
+ .pause{padding:70px 0}
+ .project{padding:70px 0}
+ .timeline{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .physical-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .video-relax{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+ .wrap{width:calc(100% - 32px)}
+ .header{padding:0 16px}
+ .school-logo{width:34px;height:34px;min-width:34px}
+ .brand-name{font-size:.82rem;letter-spacing:.09em}
+ .hero{padding-top:34px;padding-bottom:42px}
+ .hero .eyebrow{font-size:.58rem;letter-spacing:.09em;line-height:1.5}
+ .hero h1{font-size:clamp(2.85rem,13vw,3.8rem);overflow-wrap:anywhere}
+ .lead{font-size:.98rem;line-height:1.7}
+ .gentle{margin-top:24px}
+ .hero-art{height:270px;min-height:270px}
+ .flower{font-size:7rem}
+ .art-caption{font-size:.58rem;letter-spacing:.13em}
+ .float-tag{font-size:.68rem;padding:7px 11px}
+ .ticker{padding:15px 12px;font-size:.78rem}
+ .section{padding-top:56px;padding-bottom:56px}
+ .section-title{margin-bottom:30px}
+ .section-title h2,.pause h2,.project h2,.results h2{font-size:clamp(2rem,9vw,2.7rem);overflow-wrap:anywhere}
+ .section-title>p:last-child,.results>p{font-size:.92rem}
+ .pin-grid{columns:2 0;column-gap:10px}
+ .pin-card{margin-bottom:10px;border-radius:13px}
+ .pin-card img{height:145px}
+ .pin-card.pin-tall img{height:195px}
+ .pin-copy{padding:11px}
+ .pin-copy span{font-size:.55rem;letter-spacing:.08em}
+ .pin-copy h3{font-size:1rem;line-height:1.25}
+ .pin-copy p{font-size:.75rem;line-height:1.5}
+ .video-relax{padding:18px;border-radius:18px;margin-top:34px}
+ .video-copy h2{font-size:2rem}
+ .video-frame{border-radius:12px}
+ .steps-panel{margin-top:48px;padding-top:36px}
+ .exercise-grid,.physical-grid{grid-template-columns:1fr}
+ .exercise-card{padding:21px}
+ .physical-block{margin-top:46px;padding-top:35px}
+ .physical-heading{flex-direction:column;gap:8px}
+ .physical-heading h2{font-size:2.3rem}
+ .physical-time{align-self:flex-start}
+ .physical-visual{height:180px}
+ .physical-copy{padding:17px}
+ .cards{grid-template-columns:1fr}
+ .card,.resource{padding:23px;border-radius:17px}
+ .pause-layout,.project-head{grid-template-columns:minmax(0,1fr);gap:26px}
+ .breath-card{padding:22px 17px}
+ .orb{width:160px;height:160px}
+ .orb div{width:92px;height:92px}
+ .timer{font-size:1.6rem}
+ .timeline{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px;margin-top:38px}
+ .timeline span{font-size:.75rem}
+ .results{padding-top:58px;padding-bottom:58px}
+ .closing{padding:58px 16px 70px}
+ .closing h2{font-size:clamp(2.7rem,12vw,3.4rem)}
+ footer{padding:26px 16px 82px;gap:10px}
+ footer p{font-size:.72rem}
+ footer small{line-height:1.6}
+}
+@media(max-width:360px){
+ .wrap{width:calc(100% - 24px)}
+ .brand-name{font-size:.74rem}
+ .header{gap:6px;padding:0 12px}
+ .menu-button{width:40px;height:40px;flex-basis:40px}
+ .pin-grid{columns:1}
+ .hero h1{font-size:2.7rem}
+ .timeline{grid-template-columns:1fr 1fr}
+ .music-button{right:10px;bottom:10px}
+}
+@media(prefers-reduced-motion:reduce){
+ .pin-card,.button,.music-button{transition:none}
+}
