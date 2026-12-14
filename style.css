@@ -258,3 +258,6 @@ a,button{touch-action:manipulation}
 @media(max-width:380px){
  .school-logo{width:40px;height:40px;min-width:40px}
 }
+
+/* Keep the original school crest fully visible in the header. */
+.school-logo{object-fit:contain!important;object-position:center!important;border-radius:50%;background:#fff}
