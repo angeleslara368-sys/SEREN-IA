@@ -54,3 +54,32 @@
 @media(max-width:760px){
  .music-button{top:78px;right:12px;bottom:auto;padding:10px 14px}
 }
+
+
+/* Galería visual tipo Pinterest: todas las tarjetas permanecen en una sola página */
+.inspiration{max-width:1180px}
+.pin-grid{columns:3 260px;column-gap:22px}
+.pin-card{display:inline-block;width:100%;break-inside:avoid;margin:0 0 22px;background:#fffdf8;border:1px solid #e6ebe3;border-radius:19px;overflow:hidden;box-shadow:0 9px 28px rgba(43,64,54,.055);transition:transform .25s,box-shadow .25s}
+.pin-card:hover{transform:translateY(-5px);box-shadow:0 17px 38px rgba(43,64,54,.11)}
+.pin-card img{display:block;width:100%;height:220px;object-fit:cover}
+.pin-card.pin-tall img{height:330px}
+.pin-copy{padding:18px 19px 20px}
+.pin-copy span,.video-duration{font-size:.64rem;letter-spacing:.13em;font-weight:700;color:#829b82}
+.pin-copy h3{font:600 1.28rem "Playfair Display",serif;margin:8px 0 5px;color:#354d3f}
+.pin-copy p{font-size:.85rem;color:#718176;margin:0}
+.video-relax{margin-top:65px;padding:34px;background:#e9f0e8;border-radius:26px;display:grid;grid-template-columns:.75fr 1.25fr;gap:34px;align-items:center}
+.video-copy h2{font-size:clamp(2rem,3.6vw,3rem);margin:10px 0 14px}
+.video-copy>p:not(.eyebrow){color:#6d7e73;font-size:.93rem}
+.video-frame{position:relative;width:100%;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#d8e4d7;box-shadow:0 12px 32px rgba(43,64,54,.12)}
+.video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+@media(max-width:760px){
+ .pin-grid{columns:2 145px;column-gap:12px}
+ .pin-card{margin-bottom:12px;border-radius:14px}
+ .pin-card img{height:170px}
+ .pin-card.pin-tall img{height:230px}
+ .pin-copy{padding:13px}
+ .pin-copy h3{font-size:1.08rem}
+ .pin-copy p{font-size:.78rem}
+ .video-relax{grid-template-columns:1fr;padding:23px;margin-top:40px;gap:20px}
+}
+@media(max-width:430px){.pin-grid{columns:1}}
