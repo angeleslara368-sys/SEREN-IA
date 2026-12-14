@@ -237,3 +237,24 @@ a,button{touch-action:manipulation}
  .music-button{font-size:.72rem;padding:10px 12px}
  .pin-grid{columns:1}
 }
+
+
+/* Escudo institucional más visible, proporcionado a la barra superior */
+@media(min-width:901px){
+ .header{min-height:82px;height:82px}
+ .school-logo{width:54px;height:54px;min-width:54px;border-width:2px}
+ .header .logo{gap:11px}
+}
+@media(max-width:900px){
+ .header{min-height:74px;height:74px}
+ .school-logo{width:48px;height:48px;min-width:48px;border-width:2px}
+ .header .logo{gap:9px}
+}
+@media(max-width:600px){
+ .header{min-height:70px;height:70px}
+ .school-logo{width:44px;height:44px;min-width:44px}
+ .brand-name{font-size:.82rem}
+}
+@media(max-width:380px){
+ .school-logo{width:40px;height:40px;min-width:40px}
+}
